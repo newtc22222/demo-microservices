@@ -8,7 +8,7 @@ spring:
     config:
       server:
         git:
-          uri: https://github.com/newtc22222/demo-spring-microservices.git # URL kho Git c?a b?n
+          uri: https://github.com/newtc22222/demo-spring-microservices.git # Git URL
           clone-on-start: true
 #  security:
 #    user:
