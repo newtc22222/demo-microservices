@@ -1,0 +1,24 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: CONFIG-SERVER
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/newtc22222/demo-spring-microservices.git # URL kho Git c?a b?n
+          clone-on-start: true
+#  security:
+#    user:
+#      name: root
+#      password: s3tr3t
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+#encrypt:
+#  key: your-secret-key

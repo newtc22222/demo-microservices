@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: PRODUCT-SERVICE # Phải khớp với tên file cấu hình trong Git (product-service.yml)
+  cloud:
+    config:
+      uri: http://localhost:8888 # Địa chỉ của Config Server
+      fail-fast: true # Thất bại ngay nếu không kết nối được Config Server
