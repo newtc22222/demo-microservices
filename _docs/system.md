@@ -4,7 +4,7 @@
 graph TD
     Client[Client] -->|Request| APIGateway[API Gateway <br> localhost:9000]
 
-    subgraph "Hệ thống Microservices"
+    subgraph "Microservices System"
         APIGateway -->|routes to<br>/orders/**| OrderService[ORDER-SERVICE]
         OrderService -->|OpenFeign call| ProductService[PRODUCT-SERVICE]
         
@@ -24,8 +24,8 @@ graph TD
 
 ## Best Practices
 
-- **Resilience (Khả năng phục hồi)**: Sử dụng Resilience4J để triển khai các mẫu như Circuit Breaker. Khi PRODUCT-SERVICE bị lỗi, ORDER-SERVICE sẽ không phải chờ đợi mãi mà có thể trả về một phản hồi mặc định (fallback), tránh làm sập cả hệ thống.
-- **Distributed Tracing (Truy vết Phân tán)**: Sử dụng Spring Cloud Sleuth và Zipkin để theo dõi một yêu cầu khi nó đi qua nhiều microservices, giúp gỡ lỗi dễ dàng hơn.
-- **Security (Bảo mật)**: Sử dụng Spring Security với OAuth2/JWT tại API Gateway để xác thực và phân quyền tập trung.
-- **Asynchronous Communication (Giao tiếp Bất đồng bộ)**: Đối với các tác vụ không cần phản hồi ngay lập tức, sử dụng hàng đợi tin nhắn như RabbitMQ hoặc Apache Kafka để giảm sự phụ thuộc và tăng khả năng phục hồi.
-- **Containerization (Đóng gói)**: Đóng gói mỗi microservice thành một Docker container và sử dụng Docker Compose (cho môi trường phát triển) hoặc Kubernetes (cho môi trường production) để quản lý và điều phối chúng.
+* **Resilience**: Use **Resilience4J** to implement patterns like *Circuit Breaker*. When the **PRODUCT-SERVICE** fails, the **ORDER-SERVICE** won’t keep waiting indefinitely — instead, it can return a default **fallback response**, preventing the entire system from going down.
+* **Distributed Tracing**: Use **Spring Cloud Sleuth** and **Zipkin** to trace a single request as it flows through multiple microservices, making debugging and performance analysis much easier.
+* **Security**: Use **Spring Security** with **OAuth2/JWT** at the **API Gateway** to provide centralized authentication and authorization.
+* **Asynchronous Communication**: For tasks that don’t require an immediate response, use message queues such as **RabbitMQ** or **Apache Kafka** to reduce service coupling and increase fault tolerance.
+* **Containerization**: Package each microservice into a **Docker container** and use **Docker Compose** (for development) or **Kubernetes** (for production) to manage and orchestrate them.
