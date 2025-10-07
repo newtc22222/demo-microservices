@@ -9,7 +9,7 @@ This repository hosts a small Spring-style microservices system. It’s designed
 
     * Edge service that fronts all downstream services.
     * Routes external traffic to internal services and can apply cross-cutting concerns (authentication, rate limiting, CORS).
-    * Typical tech: Spring Cloud Gateway. **Assumed default port:** `8080`.
+    * Typical tech: Spring Cloud Gateway. **Assumed default port:** `9000`.
 
 * **config-server/**
 
